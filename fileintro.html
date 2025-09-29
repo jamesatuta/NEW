@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electronics Web</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f5f7fa;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: #111827;
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav .logo {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #fff;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    nav .logo:hover {
+      color: #3b82f6;
+    }
+
+    /* Cart Icon */
+    nav .cart-icon {
+      position: relative;
+      font-size: 1.5rem;
+      color: #fff;
+      text-decoration: none;
+      margin-left: 15px;
+    }
+
+    nav i {
+      font-size: 1.8rem;
+      color: #fff;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    nav i:hover {
+      color: #3b82f6;
+    }
+
+    /* Cart count badge */
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -12px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 50%;
+      display: none;
+    }
+
+    .cart-count.active {
+      display: inline-block;
+    }
+
+    /* Sample content */
+    .content {
+      padding: 50px;
+      text-align: center;
+    }
+
+    .content h1 {
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+      color: #111827;
+    }
+
+    .content p {
+      font-size: 1rem;
+      color: #374151;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      background: #3b82f6;
+      color: #fff;
+      padding: 10px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #2563eb;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#" class="logo">Ecommerce</a>
+    <a href="#" class="cart-icon">
+      <i class="ri-shopping-cart-2-line"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </a>
+  </nav>
+
+  <div class="content">
+    <h1>Welcome to Electronics Shop</h1>
+    <p>Find the best gadgets and accessories at affordable prices.</p>
+    <button class="btn" onclick="addToCart()">Add to Cart</button>
+  </div>
+
+  <script>
+    let count = 0;
+    const cartCount = document.getElementById("cartCount");
+
+    function addToCart() {
+      count++;
+      cartCount.textContent = count;
+      cartCount.classList.add("active");
+    }
+  </script>
+</body>
+</html>
